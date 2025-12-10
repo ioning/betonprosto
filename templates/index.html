@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бетон СПб - Поставщики бетона в Санкт-Петербурге</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0d6efd;
+            --secondary: #6c757d;
+            --success: #198754;
+            --light: #f8f9fa;
+            --dark: #212529;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            min-height: 100vh;
+            padding-top: 70px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            background: linear-gradient(90deg, #1e3c72 0%, #2a5298 100%);
+        }
+        
+        .hero {
+            background: url('https://images.unsplash.com/photo-1590490360182-c33d57733427?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') no-repeat center center;
+            background-size: cover;
+            padding: 100px 0;
+            position: relative;
+            margin-bottom: 50px;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+        }
+        
+        .supplier-card {
+            transition: all 0.3s ease;
+            border-radius: 12px;
+            overflow: hidden;
+            border: none;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+            background: white;
+        }
+        
+        .supplier-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+        
+        .supplier-card .card-header {
+            background: linear-gradient(90deg, var(--primary) 0%, #0a58ca 100%);
+            color: white;
+            padding: 15px 20px;
+            border: none;
+            font-weight: 600;
+        }
+        
+        .rating-badge {
+            background: rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 3px 12px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .rating-stars {
+            color: gold;
+            font-size: 1rem;
+            margin-right: 5px;
+        }
+        
+        .info-icon {
+            width: 30px;
+            text-align: center;
+            color: var(--primary);
+            margin-right: 10px;
+        }
+        
+        .search-container {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        
+        .stats-card {
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .stats-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .stats-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        .stats-label {
+            color: var(--secondary);
+            font-weight: 500;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(90deg, var(--primary) 0%, #0a58ca 100%);
+            border: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(10, 88, 202, 0.4);
+        }
+        
+        .feature-icon {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            height: 100%;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+        }
+        
+        footer {
+            background: linear-gradient(90deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+        
+        .contact-info i {
+            width: 20px;
+            margin-right: 10px;
+        }
+        
+        .supplier-logo {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: 15px;
+        }
+        
+        .supplier-title {
+            display: flex;
+            align-items: center;
+        }
+        
+        .price-tag {
+            background: #e8f4ff;
+            color: var(--primary);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .product-item {
+            padding: 5px 0;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .product-item:last-child {
+            border-bottom: none;
+        }
+        
+        .map-container {
+            height: 200px;
+            background: #eee;
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            color: #dee2e6;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигационная панель -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-hard-hat me-2"></i>Бетон СПб
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Возможности</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">О проекте</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Контакты</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Герой-секция -->
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h1 class="display-4 fw-bold mb-4">Поставщики бетона в Санкт-Петербурге</h1>
+                    <p class="lead mb-5">Актуальные цены, реальные отзывы и рейтинги лучших производителей бетона</p>
+                    <a href="#suppliers" class="btn btn-primary btn-lg px-4 py-2">
+                        <i class="fas fa-list me-2"></i>Смотреть поставщиков
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Статистика -->
+        <div class="row mb-5">
+            <div class="col-md-3 mb-4">
+                <div class="stats-card">
+                    <div class="stats-icon">
+                        <i class="fas fa-industry"></i>
+                    </div>
+                    <div class="stats-number">{{ suppliers|length }}</div>
+                    <div class="stats-label">Поставщиков</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="stats-card">
+                    <div class="stats-icon">
+                        <i class="fas fa-cubes"></i>
+                    </div>
+                    <div class="stats-number">{{ products_count }}</div>
+                    <div class="stats-label">Видов продукции</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="stats-card">
+                    <div class="stats-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <div class="stats-number">{{ reviews_count }}</div>
+                    <div class="stats-label">Отзывов</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="stats-card">
+                    <div class="stats-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="stats-number">4.8/5</div>
+                    <div class="stats-label">Средний рейтинг</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Поиск и фильтры -->
+        <div class="search-container mb-5">
+            <h3 class="mb-4">Найдите лучшего поставщика</h3>
+            <div class="row">
+                <div class="col-md-8 mb-3">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-search"></i></span>
+                        <input type="text" class="form-control form-control-lg" placeholder="Поиск по названию, адресу или продукции...">
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <select class="form-select form-select-lg">
+                        <option>Все районы</option>
+                        <option>Центральный</option>
+                        <option>Адмиралтейский</option>
+                        <option>Василеостровский</option>
+                        <option>Петроградский</option>
+                        <option>Выборгский</option>
+                        <option>Калининский</option>
+                        <option>Кировский</option>
+                        <option>Красногвардейский</option>
+                        <option>Красносельский</option>
+                        <option>Московский</option>
+                        <option>Невский</option>
+                        <option>Приморский</option>
+                        <option>Фрунзенский</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Список поставщиков -->
+        <section id="suppliers" class="mb-5">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="mb-0">Поставщики бетона</h2>
+                <div class="d-flex">
+                    <div class="me-2">Сортировка:</div>
+                    <select class="form-select">
+                        <option selected>По рейтингу</option>
+                        <option>По цене (низкая)</option>
+                        <option>По цене (высокая)</option>
+                        <option>По названию</option>
+                    </select>
+                </div>
+            </div>
+            
+            {% if suppliers %}
+            <div class="row">
+                {% for supplier in suppliers %}
+                <div class="col-lg-6">
+                    <div class="supplier-card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <div class="supplier-title">
+                                <div class="supplier-logo">{{ supplier.name|first|upper }}</div>
+                                <div>{{ supplier.name }}</div>
+                            </div>
+                            <div class="rating-badge">
+                                <span class="rating-stars">
+                                    {% for i in range(1,6) %}
+                                        {% if i <= supplier.rating|int %}
+                                            <i class="fas fa-star"></i>
+                                        {% else %}
+                                            <i class="far fa-star"></i>
+                                        {% endif %}
+                                    {% endfor %}
+                                </span>
+                                {{ supplier.rating }}
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex mb-3">
+                                <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                                <div>{{ supplier.address }}</div>
+                            </div>
+                            <div class="d-flex mb-3">
+                                <div class="info-icon"><i class="fas fa-phone"></i></div>
+                                <div>{{ supplier.phone }}</div>
+                            </div>
+                            
+                            <h6 class="mt-4 mb-3">Популярная продукция:</h6>
+                            <div class="mb-3">
+                                {% for product in supplier.products[:3] %}
+                                <div class="product-item">
+                                    <div>{{ product.name }}</div>
+                                    <div class="price-tag">{{ product.price|round|int }} руб./м³</div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center mt-4">
+                                <div>
+                                    <span class="badge bg-light text-dark me-2">
+                                        <i class="fas fa-comment me-1"></i> {{ supplier.review_count }} отзывов
+                                    </span>
+                                </div>
+                                <a href="{{ url_for('supplier', id=supplier.id) }}" class="btn btn-sm btn-primary">
+                                    Подробнее <i class="fas fa-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <i class="fas fa-inbox"></i>
+                <h3>Поставщики не найдены</h3>
+                <p class="text-muted">Попробуйте изменить критерии поиска или зайдите позже</p>
+            </div>
+            {% endif %}
+            
+            <!-- Пагинация -->
+            <nav class="mt-4">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item disabled"><a class="page-link" href="#">Предыдущая</a></li>
+                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                    <li class="page-item"><a class="page-link" href="#">Следующая</a></li>
+                </ul>
+            </nav>
+        </section>
+        
+        <!-- Преимущества -->
+        <section id="features" class="py-5 mb-5">
+            <div class="text-center mb-5">
+                <h2 class="mb-3">Почему выбирают нас</h2>
+                <p class="text-muted">Мы предоставляем самую актуальную информацию о поставщиках бетона в СПб</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-sync-alt"></i>
+                        </div>
+                        <h4>Актуальные данные</h4>
+                        <p class="text-muted">Цены и информация обновляются ежедневно с помощью автоматического парсера</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h4>Реальные отзывы</h4>
+                        <p class="text-muted">Только проверенные отзывы от реальных покупателей</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h4>Сравнение цен</h4>
+                        <p class="text-muted">Удобное сравнение цен и характеристик бетона разных поставщиков</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Карта -->
+    <div class="bg-light py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2>Поставщики на карте</h2>
+                <p class="text-muted">Найдите ближайшего поставщика в вашем районе</p>
+            </div>
+            
+            <div class="map-container mb-4">
+                <i class="fas fa-map-marked-alt me-2"></i> Интерактивная карта поставщиков бетона в СПб
+            </div>
+            
+            <div class="text-center">
+                <button class="btn btn-outline-primary">
+                    <i class="fas fa-expand me-2"></i> Открыть полноэкранную карту
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Футер -->
+    <footer id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="mb-4"><i class="fas fa-hard-hat me-2"></i>Бетон СПб</h4>
+                    <p class="opacity-75">Самый полный каталог поставщиков бетона в Санкт-Петербурге с актуальными ценами и реальными отзывами.</p>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h5 class="mb-4">Навигация</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="/">Главная</a></li>
+                        <li class="mb-2"><a href="#suppliers">Поставщики</a></li>
+                        <li class="mb-2"><a href="#features">Возможности</a></li>
+                        <li class="mb-2"><a href="#about">О проекте</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-4">
+                    <h5 class="mb-4">Контакты</h5>
+                    <ul class="list-unstyled contact-info">
+                        <li class="mb-3"><i class="fas fa-envelope"></i> info@beton-spb.ru</li>
+                        <li class="mb-3"><i class="fas fa-phone"></i> +7 (812) 123-45-67</li>
+                        <li class="mb-3"><i class="fas fa-map-marker-alt"></i> Санкт-Петербург, Невский пр. 100</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-4">
+                    <h5 class="mb-4">Полезные ссылки</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="#">Как выбрать бетон</a></li>
+                        <li class="mb-2"><a href="#">Расчет стоимости</a></li>
+                        <li class="mb-2"><a href="#">Доставка бетона</a></li>
+                        <li class="mb-2"><a href="#">Новости отрасли</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4 opacity-25">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <p class="mb-0 opacity-75">&copy; 2023 Бетон СПб. Все права защищены.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="d-inline-block me-3">
+                        <a href="#" class="text-light opacity-75 me-2"><i class="fab fa-vk fa-lg"></i></a>
+                        <a href="#" class="text-light opacity-75 me-2"><i class="fab fa-telegram fa-lg"></i></a>
+                        <a href="#" class="text-light opacity-75"><i class="fab fa-youtube fa-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Плавная прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Обновление времени
+        function updateTime() {
+            const now = new Date();
+            const options = { 
+                day: '2-digit', 
+                month: '2-digit', 
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            };
+            const dateString = now.toLocaleDateString('ru-RU', options);
+            document.getElementById('update-time').textContent = 'Обновлено: ' + dateString;
+        }
+        
+        updateTime();
+        setInterval(updateTime, 60000);
+    </script>
+</body>
+</html>
